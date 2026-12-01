@@ -13,7 +13,7 @@ The widget reads a Google Calendar iCal feed from `config.local.json`, which sta
 3. For development, using a symlink is more convenient:
 
 ```sh
-ln -s /Users/iveta/Desktop/PROJEKTY/week-glance-widget "$HOME/Library/Application Support/Übersicht/widgets/week-glance-widget"
+ln -s "/path/to/week-glance-widget" "$HOME/Library/Application Support/Übersicht/widgets/week-glance-widget"
 ```
 
 4. Start `Übersicht.app`.

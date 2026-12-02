@@ -121,7 +121,7 @@ export const render = ({ output, error }) => {
 
   return (
     <section className={widget}>
-      <h1 className={title}>Tento týden</h1>
+      <h1 className={title}>Události</h1>
 
       {status === "error" ? (
         <p className={quiet}>{message}</p>

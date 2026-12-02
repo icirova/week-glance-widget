@@ -87,6 +87,7 @@ Check that Übersicht is running and that the widget is enabled in the app menu.
 - shows the next 7 days, including Czech name days;
 - shows all-day events without a time;
 - shows timed events as a range, for example `12:00 - 14:00`;
+- shows event titles in bold, switching today's finished timed events to regular weight and the same gray as their time on the next refresh;
 - subtly highlights today;
 - shows a quiet empty state when the week has no events;
 - shows a short error message without sensitive details when the config or feed cannot be loaded.

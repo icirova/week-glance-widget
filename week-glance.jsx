@@ -145,7 +145,14 @@ export const render = ({ output, error }) => {
                   <span className={bullet}>•</span>
                   <span className={eventText}>
                     {event.time ? <span className={eventTime}>{event.time}</span> : null}
-                    {event.title}
+                    <span
+                      style={{
+                        fontWeight: event.isPast ? 400 : 700,
+                        color: event.isPast ? "rgba(255, 255, 255, 0.58)" : "inherit",
+                      }}
+                    >
+                      {event.title}
+                    </span>
                   </span>
                 </div>
               ))}
@@ -180,7 +187,7 @@ function buildRenderState(output, error) {
 
     return {
       status: "ready",
-      days: groupEventsByDay(events, windowStart, windowEnd),
+      days: groupEventsByDay(events, windowStart, windowEnd, now),
       message: null,
     };
   } catch (parseError) {
@@ -532,7 +539,7 @@ function toInstance(event, start, end) {
   };
 }
 
-function groupEventsByDay(events, windowStart, windowEnd) {
+function groupEventsByDay(events, windowStart, windowEnd, now) {
   const grouped = new Map();
   const todayKey = formatDateKey(windowStart);
   let day = new Date(windowStart);
@@ -558,6 +565,7 @@ function groupEventsByDay(events, windowStart, windowEnd) {
         key: `${event.key}-${dayKey}`,
         title: event.title,
         time: event.allDay ? "" : event.time,
+        isPast: dayKey === todayKey && !event.allDay && event.end <= now,
         sortValue: event.allDay ? -1 : event.start.getTime(),
       });
 
